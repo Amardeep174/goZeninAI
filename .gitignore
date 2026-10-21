@@ -1,0 +1,15 @@
+
+node_modules/
+frontend/dist/
+backend/dist/
+
+.env
+.env.*
+!.env.example
+frontend/.env
+backend/.env
+
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
