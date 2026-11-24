@@ -13,3 +13,10 @@ backend/.env
 .vscode/
 .DS_Store
 Thumbs.db
+
+#python
+python_app/.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
