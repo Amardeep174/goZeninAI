@@ -13,3 +13,16 @@ backend/.env
 .vscode/
 .DS_Store
 Thumbs.db
+
+#python
+python_app/.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+frontend/public/exercise-assets/
+
+python_app/data/exercises.json
+
+python_app/app/routes/auth_backup.py
