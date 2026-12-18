@@ -2171,6 +2171,18 @@ footer p,
   font-weight: 700;
 }
 
+.nutrition-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 23px;
+}
+
+.nutrition-actions .text-btn {
+  margin-top: 0;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1000px) {
@@ -2225,5 +2237,1993 @@ footer p,
 
   .dashboard-stats {
     grid-template-columns: 1fr;
+  }
+}
+
+.settings-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #08090b;
+}
+
+.settings-container {
+  width: 100%;
+  max-width: 550px;
+  padding: 40px;
+  background: #101216;
+  border: 1px solid #292d34;
+  border-radius: 24px;
+}
+
+.settings-container h1 {
+  margin-bottom: 8px;
+}
+
+.settings-container p {
+  margin-bottom: 28px;
+  color: #a0a5b0;
+}
+
+.settings-container button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+
+.settings-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+  margin-bottom: 20px;
+}
+
+.settings-form-group label {
+  color: #a0a5b0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.settings-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+  background: #0b0d10;
+  color: #ffffff;
+  border: 1px solid #30343c;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-name-input:focus {
+  border-color: #c0ff29;
+  box-shadow: 0 0 0 3px rgba(192, 255, 41, 0.12);
+}
+
+.settings-name-input::placeholder {
+  color: #737985;
+}
+
+
+/* AI WORKOUT GENERATOR */
+
+.workouts-page {
+  min-height: 100vh;
+  padding: 50px 6%;
+  background: #08090b;
+  color: #ffffff;
+}
+
+.workouts-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.workouts-page > p {
+  color: #a0a5b0;
+  margin-bottom: 35px;
+}
+
+.workout-form {
+  max-width: 650px;
+  padding: 30px;
+  background: #101216;
+  border: 1px solid #292d34;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workout-form label {
+  color: #c0ff29;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.workout-form select,
+.workout-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #0b0d10;
+  color: white;
+  border: 1px solid #30343c;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.workout-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.workout-form button {
+  margin-top: 15px;
+  padding: 15px;
+  background: #c0ff29;
+  color: #08090b;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.workout-form button:hover {
+  background: #a9e91c;
+}
+
+.workout-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.workout-error {
+  color: #ff6464;
+  margin-top: 20px;
+}
+
+.workout-result {
+  margin-top: 35px;
+  padding: 30px;
+  background: #101216;
+  border: 1px solid #292d34;
+  border-radius: 18px;
+}
+
+.workout-result h2 {
+  color: #c0ff29;
+  margin-bottom: 20px;
+}
+
+.workout-result pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e0e3e8;
+  font-family: inherit;
+  line-height: 1.8;
+}
+
+
+/* AI GENERATED WORKOUT DISPLAY */
+
+.workout-markdown {
+  color: #e0e3e8;
+  line-height: 1.8;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.workout-markdown h1,
+.workout-markdown h2,
+.workout-markdown h3 {
+  color: #c0ff29;
+  margin-top: 30px;
+  margin-bottom: 16px;
+}
+
+.workout-markdown h1 {
+  font-size: 27px;
+}
+
+.workout-markdown h2 {
+  font-size: 22px;
+}
+
+.workout-markdown h3 {
+  font-size: 18px;
+}
+
+.workout-markdown p {
+  margin: 12px 0;
+}
+
+.workout-markdown strong {
+  color: #ffffff;
+}
+
+.workout-markdown ul,
+.workout-markdown ol {
+  padding-left: 25px;
+  margin: 15px 0;
+}
+
+.workout-markdown li {
+  margin-bottom: 9px;
+}
+
+.workout-markdown blockquote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background: #191e22;
+  border-left: 4px solid #c0ff29;
+  border-radius: 8px;
+}
+
+.workout-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 28px;
+  background: #15191d;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.workout-markdown th {
+  background: #20262b;
+  color: #c0ff29;
+  text-align: left;
+  font-weight: 600;
+}
+
+.workout-markdown th,
+.workout-markdown td {
+  padding: 14px;
+  border-bottom: 1px solid #30343c;
+}
+
+.workout-markdown tr:last-child td {
+  border-bottom: none;
+}
+
+.workout-markdown hr {
+  border: none;
+  border-top: 1px solid #30343c;
+  margin: 28px 0;
+}
+
+.workout-markdown code {
+  background: #20262b;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  .workout-result {
+    padding: 18px;
+  }
+
+  .workout-markdown {
+    font-size: 14px;
+  }
+
+  .workout-markdown table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .workout-markdown th,
+  .workout-markdown td {
+    padding: 10px;
+  }
+}
+
+.workout-back-btn {
+  background: transparent;
+  color: #c0ff29;
+  border: 1px solid #30343c;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.workout-back-btn:hover {
+  background: #191e22;
+  border-color: #c0ff29;
+}
+
+
+/* =========================
+   GOZENIN AI CHATBOT
+========================= */
+
+.ai-chat-toggle {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  background: #c0ff29;
+  color: #08090b;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 25px rgba(192, 255, 41, 0.2);
+}
+
+.ai-chat-window {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1001;
+  width: 370px;
+  height: 520px;
+  max-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #101216;
+  border: 1px solid #292d34;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+.ai-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #171b20;
+  border-bottom: 1px solid #292d34;
+}
+
+.ai-chat-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c0ff29;
+  color: #08090b;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.ai-chat-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  color: white;
+}
+
+.ai-chat-heading span {
+  color: #c0ff29;
+  font-size: 12px;
+}
+
+.ai-chat-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.ai-chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.ai-chat-bubble {
+  max-width: 90%;
+  padding: 13px 15px;
+  border-radius: 13px;
+  color: #e0e3e8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ai-bot-message {
+  align-self: flex-start;
+  background: #20262b;
+}
+
+.ai-chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid #292d34;
+}
+
+.ai-chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  background: #08090b;
+  border: 1px solid #30343c;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.ai-chat-input-area input:focus {
+  border-color: #c0ff29;
+}
+
+.ai-chat-input-area button {
+  width: 44px;
+  background: #c0ff29;
+  color: #08090b;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ai-chat-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .ai-chat-window {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    height: min(520px, calc(100vh - 24px));
+  }
+
+  .ai-chat-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+
+/* AI COACH PAGE */
+
+.ai-coach-page {
+  min-height: 100vh;
+  background: #08090b;
+  color: #f5f5f5;
+  padding-bottom: 40px;
+}
+
+.ai-coach-topbar {
+  height: 75px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #252830;
+}
+
+.ai-coach-topbar button {
+  background: transparent;
+  color: #c0ff29;
+  border: 1px solid #30343c;
+  padding: 10px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.ai-coach-brand {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ai-coach-brand span {
+  color: #c0ff29;
+}
+
+.ai-coach-status {
+  color: #c0ff29;
+  font-size: 13px;
+}
+
+.ai-coach-main {
+  max-width: 1250px;
+  margin: 45px auto;
+  padding: 0 24px;
+}
+
+.ai-coach-intro {
+  margin-bottom: 35px;
+}
+
+.ai-coach-tag {
+  color: #c0ff29;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ai-coach-intro h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 14px 0;
+}
+
+.ai-coach-intro h1 span {
+  color: #c0ff29;
+}
+
+.ai-coach-intro p {
+  color: #a0a5b0;
+}
+
+.ai-coach-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ai-coach-sidebar,
+.ai-coach-chat {
+  background: #101216;
+  border: 1px solid #292d34;
+  border-radius: 18px;
+}
+
+.ai-coach-sidebar {
+  padding: 22px;
+}
+
+.ai-coach-sidebar h3 {
+  margin: 0 0 18px;
+}
+
+.ai-coach-sidebar > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  margin-bottom: 10px;
+  color: #e0e3e8;
+  background: #191d22;
+  border: 1px solid #292d34;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.ai-coach-sidebar > button:hover {
+  border-color: #c0ff29;
+  color: #c0ff29;
+}
+
+.ai-profile-card {
+  margin-top: 28px;
+  padding: 16px;
+  background: #191d22;
+  border-radius: 12px;
+}
+
+.ai-profile-card p {
+  color: #a0a5b0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ai-coach-chat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+  height: 72vh;
+  max-height: 850px;
+}
+
+.ai-coach-chat-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #292d34;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-coach-chat-header h2 {
+  margin: 0 0 6px;
+}
+
+.ai-coach-chat-header p {
+  margin: 0;
+  color: #a0a5b0;
+  font-size: 13px;
+}
+
+.ai-coach-chat-header > span {
+  color: #c0ff29;
+  font-size: 28px;
+}
+
+.ai-coach-conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ai-page-message {
+  max-width: 90%;
+  padding: 16px 19px;
+  border-radius: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ai-page-message p {
+  margin: 6px 0;
+}
+
+.ai-page-message ul,
+.ai-page-message ol {
+  padding-left: 22px;
+}
+
+.ai-page-message h1,
+.ai-page-message h2,
+.ai-page-message h3 {
+  color: #c0ff29;
+  margin: 14px 0 8px;
+}
+
+.ai-page-message table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.ai-page-message th,
+.ai-page-message td {
+  padding: 10px;
+  border: 1px solid #393e47;
+  text-align: left;
+}
+
+.ai-page-message th {
+  color: #c0ff29;
+  background: #22272e;
+}
+
+.ai-page-message.bot-message {
+  align-self: flex-start;
+  background: #1b2026;
+  color: #e0e3e8;
+}
+
+.ai-page-message.user-message {
+  align-self: flex-end;
+  background: #c0ff29;
+  color: #08090b;
+}
+
+.ai-message-label {
+  color: #c0ff29;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ai-coach-compose {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border-top: 1px solid #292d34;
+}
+
+.ai-coach-compose input {
+  flex: 1;
+  min-width: 0;
+  background: #08090b;
+  color: white;
+  border: 1px solid #30343c;
+  border-radius: 10px;
+  padding: 15px;
+  outline: none;
+}
+
+.ai-coach-compose input:focus {
+  border-color: #c0ff29;
+}
+
+.ai-coach-compose button {
+  background: #c0ff29;
+  color: #08090b;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-coach-compose button:disabled,
+.ai-coach-sidebar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .ai-coach-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-coach-chat {
+    height: 70vh;
+    min-height: 550px;
+  }
+
+  .ai-coach-sidebar {
+    order: 2;
+  }
+
+  .ai-coach-chat {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-coach-main {
+    padding: 0 14px;
+  }
+
+  .ai-coach-topbar {
+    padding: 0 14px;
+  }
+
+  .ai-coach-brand {
+    font-size: 16px;
+  }
+
+  .ai-coach-compose {
+    padding: 12px;
+  }
+
+  .ai-coach-compose button {
+    padding: 0 14px;
+  }
+}
+
+
+/* ================================
+   GOZENINAI SETTINGS PAGE
+================================ */
+
+.settings-page {
+  min-height: 100vh;
+  padding: 55px 6%;
+  background: #0b0d0a;
+  color: #f5f5f5;
+}
+
+.settings-dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.settings-eyebrow {
+  color: #c4ff27;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.settings-header h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.settings-header p,
+.settings-section-heading p {
+  color: #92968d;
+  font-size: 14px;
+}
+
+.settings-back-btn {
+  background: #191d16;
+  color: white;
+  border: 1px solid #30372a;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.settings-section {
+  background: #131610;
+  border: 1px solid #292e24;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 18px;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.settings-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #252e17;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.settings-section-heading h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.settings-section-heading p {
+  margin: 0;
+}
+
+.settings-section label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: #c7cbbf;
+}
+
+.settings-name-input {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px;
+  background: #0b0d0a;
+  border: 1px solid #343a2e;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.settings-name-input:focus {
+  border-color: #c4ff27;
+}
+
+.settings-save-btn,
+.settings-action-btn {
+  display: block;
+  background: #c4ff27;
+  color: #11150b;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.settings-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings-action-btn {
+  background: #20251b;
+  color: #c4ff27;
+  border: 1px solid #39432a;
+}
+
+.settings-action-btn span {
+  margin-left: 12px;
+}
+
+.settings-message {
+  color: #c4ff27;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.settings-account-section {
+  border-color: #492b2b;
+}
+
+.settings-logout-btn {
+  background: #351c1c;
+  color: #ff7777;
+  border: 1px solid #673333;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.settings-logout-btn:hover {
+  background: #512323;
+}
+
+.settings-logout-btn span {
+  margin-right: 8px;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #73786c;
+  font-size: 12px;
+  padding: 20px 5px;
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 30px 18px;
+  }
+
+  .settings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-header h1 {
+    font-size: 29px;
+  }
+
+  .settings-section {
+    padding: 19px;
+  }
+
+  .settings-footer {
+    flex-direction: column;
+  }
+}
+
+.settings-logout-area {
+  margin-top: 25px;
+  margin-bottom: 20px;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.password-input-wrapper .settings-name-input {
+  width: 100%;
+  max-width: 100%;
+  padding-right: 50px;
+  box-sizing: border-box;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #c4ff27;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px;
+}
+
+/* WEEKLY WORKOUT SPLIT */
+.weekly-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.weekly-split-day {
+  padding: 18px;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  background: #171717;
+}
+
+.weekly-split-day h3 {
+  margin-bottom: 14px;
+  color: #c6ff4d;
+}
+
+.weekly-split-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.weekly-split-option {
+  padding: 8px 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.weekly-split-option.selected {
+  background: #c6ff4d;
+  color: #111;
+  border-color: #c6ff4d;
+}
+
+.rest-option {
+  border-color: #777;
+}
+
+@media (max-width: 600px) {
+  .weekly-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* WORKOUT SESSION PAGE */
+
+.workout-session-page {
+  min-height: 100vh;
+  background: #08090b;
+  color: #f5f5f5;
+  padding: 35px 5%;
+  font-family: inherit;
+}
+
+.session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #25282d;
+  padding-bottom: 22px;
+}
+
+.session-header button {
+  background: transparent;
+  border: 1px solid #33383e;
+  color: #a3f52b;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.session-header span,
+.session-label {
+  color: #a3f52b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.session-content {
+  max-width: 850px;
+  margin: 55px auto;
+}
+
+.session-content h1 {
+  font-size: 38px;
+  margin: 14px 0;
+}
+
+.session-content > p {
+  color: #9299a3;
+}
+
+.session-progress {
+  height: 8px;
+  background: #25282d;
+  border-radius: 20px;
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+.session-progress div {
+  height: 100%;
+  background: #b6ff2e;
+  transition: width 0.3s ease;
+}
+
+.session-card {
+  background: #111316;
+  border: 1px solid #292d32;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.session-card h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.session-card p {
+  color: #a8adb5;
+  line-height: 1.7;
+}
+
+.session-exercise {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #292d32;
+  cursor: pointer;
+}
+
+.session-exercise:last-child {
+  border-bottom: none;
+}
+
+.session-exercise input {
+  width: 19px;
+  height: 19px;
+  accent-color: #b6ff2e;
+  cursor: pointer;
+}
+
+.session-exercise div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.session-exercise small {
+  color: #9299a3;
+}
+
+.session-exercise > span {
+  color: #9299a3;
+  font-size: 11px;
+}
+
+.session-exercise.completed > span {
+  color: #b6ff2e;
+}
+
+.session-success {
+  background: #17210e;
+  border: 1px solid #6d9d20;
+  color: #b6ff2e;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 25px 0;
+  font-weight: 700;
+}
+
+.session-finish-btn {
+  width: 100%;
+  padding: 17px;
+  background: #b6ff2e;
+  color: #08090b;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.session-finish-btn:disabled {
+  background: #343a2c;
+  color: #92999a;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .workout-session-page {
+    padding: 22px 16px;
+  }
+
+  .session-content {
+    margin: 35px auto;
+  }
+
+  .session-content h1 {
+    font-size: 28px;
+  }
+
+  .session-card {
+    padding: 18px;
+  }
+}
+
+
+/* ================================
+   GOZENIN AI - WORKOUT SESSION
+================================ */
+
+.workout-session-page {
+  min-height: 100vh;
+  padding: 36px 6%;
+  background: #08090b;
+  color: #f5f5f5;
+  font-family: inherit;
+}
+
+.session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 55px;
+}
+
+.session-header > span {
+  color: #b8ff2c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.session-header button,
+.workout-session-page > button {
+  background: #171a1d;
+  border: 1px solid #292d32;
+  color: #eee;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.session-header button:hover,
+.workout-session-page > button:hover {
+  border-color: #b8ff2c;
+  color: #b8ff2c;
+}
+
+.session-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.session-label {
+  color: #b8ff2c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.session-content > h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 14px 0 10px;
+  letter-spacing: -1.5px;
+}
+
+.session-content > p {
+  color: #9299a2;
+  margin-bottom: 25px;
+}
+
+.session-progress {
+  width: 100%;
+  height: 10px;
+  background: #24282d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 22px 0 30px;
+}
+
+.session-progress > div {
+  height: 100%;
+  background: #b8ff2c;
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+.session-card {
+  background: #111417;
+  border: 1px solid #262b30;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.session-card h2 {
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.session-card p {
+  color: #aab0b8;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+
+.session-exercise {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px;
+  margin-top: 11px;
+  background: #191d21;
+  border: 1px solid #2a3036;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.session-exercise:hover {
+  border-color: #829d39;
+  background: #1d2318;
+}
+
+.session-exercise input {
+  width: 20px;
+  height: 20px;
+  accent-color: #b8ff2c;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.session-exercise > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.session-exercise strong {
+  color: #f5f5f5;
+  font-size: 15px;
+}
+
+.session-exercise small {
+  color: #9299a2;
+  font-size: 12px;
+}
+
+.session-exercise > span {
+  color: #9299a2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.session-exercise.completed {
+  border-color: #526c23;
+  background: #151d10;
+}
+
+.session-exercise.completed strong,
+.session-exercise.completed > span {
+  color: #b8ff2c;
+}
+
+.session-success {
+  padding: 20px;
+  margin: 25px 0;
+  border: 1px solid #526c23;
+  background: #151d10;
+  color: #b8ff2c;
+  border-radius: 13px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.session-finish-btn {
+  width: 100%;
+  padding: 17px;
+  margin: 10px 0 40px;
+  border: none;
+  border-radius: 12px;
+  background: #b8ff2c;
+  color: #08090b;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.session-finish-btn:hover:not(:disabled) {
+  background: #ceff70;
+  transform: translateY(-2px);
+}
+
+.session-finish-btn:disabled {
+  background: #292e25;
+  color: #828878;
+  cursor: not-allowed;
+}
+
+.workout-session-page:has(> h1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.workout-session-page:has(> h1) h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  color: #b8ff2c;
+  margin: 0;
+}
+
+.workout-session-page:has(> h1) p {
+  color: #aab0b8;
+}
+
+@media (max-width: 600px) {
+  .workout-session-page {
+    padding: 22px 16px;
+  }
+
+  .session-header {
+    margin-bottom: 35px;
+  }
+
+  .session-header > span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .session-card {
+    padding: 17px;
+  }
+
+  .session-exercise {
+    padding: 13px;
+    gap: 11px;
+  }
+
+  .session-exercise small {
+    font-size: 11px;
+  }
+}
+
+
+/* ================================
+   NUTRITION DASHBOARD
+================================ */
+
+.nutrition-page {
+  min-height: 100vh;
+  padding: 55px 6%;
+  background: #08090b;
+  color: #f5f5f5;
+}
+
+.nutrition-header {
+  max-width: 1000px;
+  margin: 0 auto 45px;
+}
+
+.nutrition-header > span {
+  color: #aeb4bd;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.nutrition-header h1 {
+  margin: 20px 0 12px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+}
+
+.nutrition-header h1 em {
+  color: #c4ff26;
+}
+
+.nutrition-header p {
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.nutrition-header button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  background: #171a1d;
+  color: white;
+  border: 1px solid #292e34;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.nutrition-header button:hover {
+  border-color: #c4ff26;
+  color: #c4ff26;
+}
+
+.nutrition-content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+  background: #111316;
+  border: 1px solid #262b30;
+  border-radius: 16px;
+}
+
+.nutrition-content h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.nutrition-content p {
+  color: #9ca3af;
+  line-height: 1.7;
+}
+
+
+/* ===== NUTRITION DASHBOARD ===== */
+
+.nutrition-content {
+  margin-top: 50px;
+}
+
+.nutrition-content h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.nutrition-targets {
+  margin-bottom: 40px;
+}
+
+.nutrition-targets h3,
+.nutrition-meals h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.nutrition-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.nutrition-stats > div {
+  background: #191b1d;
+  border: 1px solid #292d30;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nutrition-stats strong {
+  color: #c5ff00;
+  font-size: 30px;
+}
+
+.nutrition-stats span {
+  color: #a4a9ae;
+  font-size: 14px;
+}
+
+.nutrition-meals {
+  margin-top: 35px;
+}
+
+.nutrition-meal-card {
+  background: #191b1d;
+  border: 1px solid #292d30;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.nutrition-meal-card > span {
+  color: #c5ff00;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.nutrition-meal-card h4 {
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+.nutrition-meal-card ul {
+  padding-left: 22px;
+  color: #c0c4c8;
+  line-height: 1.9;
+}
+
+.meal-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-top: 1px solid #303438;
+  padding-top: 16px;
+  margin-top: 16px;
+  color: #c5ff00;
+  font-size: 13px;
+}
+
+.nutrition-generate-btn,
+.nutrition-empty button {
+  background: #c5ff00;
+  color: #101010;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nutrition-generate-btn:disabled,
+.nutrition-empty button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nutrition-error {
+  color: #ff6464;
+  margin: 15px 0;
+}
+
+.nutrition-empty {
+  background: #191b1d;
+  border: 1px solid #292d30;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.nutrition-empty p {
+  color: #a4a9ae;
+  margin: 12px 0 20px;
+}
+
+@media (max-width: 768px) {
+  .nutrition-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .meal-macros {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nutrition-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Food Tracking Section */
+.food-tracking-summary {
+  margin-bottom: 35px;
+  padding: 25px;
+  background: #191b1c;
+  border: 1px solid #2b2e30;
+  border-radius: 16px;
+}
+
+.food-tracking-summary h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.food-tracking-summary h4 {
+  margin: 25px 0 15px;
+  font-size: 17px;
+}
+
+.food-log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #303335;
+  color: #c4c8ca;
+  flex-wrap: wrap;
+}
+
+.food-log-item strong {
+  color: #ffffff;
+}
+
+.food-tracking-summary .nutrition-stats {
+  margin-bottom: 20px;
+}
+
+.food-tracker input {
+  background: #191b1c;
+  color: #ffffff;
+  border: 1px solid #303335;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 8px 8px 0;
+  outline: none;
+}
+
+.food-tracker input:focus {
+  border-color: #c5ff00;
+}
+
+.food-tracker button {
+  background: #c5ff00;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.food-tracker button:hover {
+  opacity: 0.85;
+}
+
+.food-menu-wrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.food-menu-button {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.food-menu {
+  position: absolute;
+  right: 0;
+  top: 35px;
+  z-index: 20;
+  width: 150px;
+  background: #252729;
+  border: 1px solid #383b3d;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.food-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: white;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.food-menu button:hover {
+  background: #383b3d;
+}
+
+.food-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.food-modal {
+  width: min(420px, 90%);
+  background: #191b1c;
+  border: 1px solid #343739;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.food-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0 16px;
+  padding: 12px;
+  background: #252729;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+}
+
+.food-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.food-modal-actions button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.goals-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.goals-modal {
+  width: 100%;
+  max-width: 430px;
+  background: #151a18;
+  border: 1px solid #303a32;
+  border-radius: 18px;
+  padding: 28px;
+  color: #fff;
+}
+
+.goals-modal h2 {
+  margin-bottom: 8px;
+}
+
+.goals-modal p {
+  color: #a5aca7;
+  margin-bottom: 20px;
+}
+
+.goal-input-group {
+  margin-bottom: 16px;
+}
+
+.goal-input-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #c5ccc7;
+}
+
+.goal-input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #39443c;
+  border-radius: 9px;
+  background: #202823;
+  color: white;
+  outline: none;
+}
+
+.goal-input-group input:focus {
+  border-color: #b5f34d;
+}
+
+.goals-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.goals-modal-actions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.goals-modal-actions button:last-child {
+  background: #b5f34d;
+  color: #111;
+}
+
+.goals-modal-actions button:first-child {
+  background: #303832;
+  color: white;
+}
+
+.goals-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Nutrition page separate sections */
+
+.nutrition-targets,
+.food-tracking-box,
+.meal-plan-box {
+  background: #111416;
+  border: 1px solid #292f32;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nutrition-targets,
+.food-tracking-box,
+.meal-plan-box {
+  background: #111416;
+  border: 1px solid #292f32;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 0 auto 20px;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+}
+
+.nutrition-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* Workout exercise table */
+.workout-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.workout-exercise-header,
+.workout-exercise-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) 0.6fr 0.8fr 0.6fr;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 18px;
+}
+
+.workout-exercise-header {
+  background: #20252a;
+  color: #c7ff32;
+  font-weight: 700;
+  border-radius: 8px 8px 0 0;
+}
+
+.workout-exercise-card {
+  border-bottom: 1px solid #292e33;
+  color: #e5e7eb;
+  background: #15191d;
+}
+
+.workout-exercise-card:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.exercise-name {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .workout-exercise-header,
+  .workout-exercise-card {
+    grid-template-columns: minmax(110px, 1.5fr) 0.5fr 0.8fr 0.5fr;
+    gap: 8px;
+    padding: 12px 8px;
+    font-size: 12px;
   }
 }

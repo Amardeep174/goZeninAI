@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function Onboarding({ onComplete, onBack }) {
+function Onboarding({ onComplete, onBack, initialData = {} }) {
   const [step, setStep] = useState(1);
 
   const [formData, setFormData] = useState({
@@ -12,7 +12,21 @@ function Onboarding({ onComplete, onBack }) {
     days: "",
     location: "",
     diet: "",
+    weeklySplit: {},
   });
+  useEffect(() => {
+  setFormData({
+    age: initialData.age ?? "",
+    height: initialData.height ?? "",
+    weight: initialData.weight ?? "",
+    goal: initialData.goal ?? "",
+    level: initialData.level ?? "",
+    days: initialData.days ?? "",
+    location: initialData.location ?? "",
+    diet: initialData.diet ?? "",
+    weeklySplit: initialData.weeklySplit ?? {},
+  });
+}, [initialData]);
 
   const updateData = (field, value) => {
     setFormData((prev) => ({
@@ -21,17 +35,76 @@ function Onboarding({ onComplete, onBack }) {
     }));
   };
 
+  const muscleGroups = [
+  "Chest",
+  "Back",
+  "Shoulders",
+  "Biceps",
+  "Triceps",
+  "Legs",
+  "Abs",
+  "Forearms",
+  "Cardio",
+];
+
+const weekDays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+const toggleMuscle = (day, muscle) => {
+  setFormData((prev) => {
+    const current = prev.weeklySplit?.[day] || [];
+
+    if (muscle === "Rest Day") {
+      return {
+        ...prev,
+        weeklySplit: {
+          ...prev.weeklySplit,
+          [day]: ["Rest Day"],
+        },
+      };
+    }
+
+    const updated = current.includes(muscle)
+      ? current.filter((item) => item !== muscle && item !== "Rest Day")
+      : [...current.filter((item) => item !== "Rest Day"), muscle];
+
+    return {
+      ...prev,
+      weeklySplit: {
+        ...prev.weeklySplit,
+        [day]: updated,
+      },
+    };
+  });
+};
+
   const nextStep = async () => {
-  if (step < 4) {
+  if (step < 5) {
     setStep(step + 1);
     return;
   }
+
+  const trainingDays = Object.values(formData.weeklySplit || {})
+  .filter((muscles) => muscles.length > 0 && !muscles.includes("Rest Day"))
+  .length;
+
+if (trainingDays !== Number(formData.days)) {
+  alert(`You selected ${formData.days} training days. Please select exactly ${formData.days} days in your weekly split.`);
+  return;
+}
 
   try {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/api/auth/onboarding",
+      "http://127.0.0.1:8000/auth/onboarding",
       {
         method: "PUT",
         headers: {
@@ -80,7 +153,7 @@ function Onboarding({ onComplete, onBack }) {
         </div>
 
         <div className="step-counter">
-          STEP {step} OF 4
+          STEP {step} OF 5
         </div>
 
       </div>
@@ -89,7 +162,7 @@ function Onboarding({ onComplete, onBack }) {
       <div className="onboarding-progress">
         <div
           className="onboarding-progress-fill"
-          style={{ width: `${step * 25}%` }}
+          style={{ width: `${step * 20}%` }}
         ></div>
       </div>
 
@@ -389,6 +462,63 @@ function Onboarding({ onComplete, onBack }) {
           </div>
         )}
 
+
+{/* STEP 5 - WEEKLY WORKOUT SPLIT */}
+{step === 5 && (
+  <div className="onboarding-content">
+    <div className="onboarding-heading">
+      <span>YOUR TRAINING SCHEDULE</span>
+      <h1>
+        Build your <em>weekly split.</em>
+      </h1>
+      <p>
+        Choose the muscle groups you want to train each day.
+        Select Rest Day for recovery.
+      </p>
+    </div>
+
+    <div className="weekly-split-grid">
+      {weekDays.map((day) => (
+        <div className="weekly-split-day" key={day}>
+          <h3>{day}</h3>
+
+          <div className="weekly-split-options">
+            {muscleGroups.map((muscle) => {
+              const selected =
+                (formData.weeklySplit?.[day] || []).includes(muscle);
+
+              return (
+                <button
+                  type="button"
+                  key={muscle}
+                  className={`weekly-split-option ${selected ? "selected" : ""}`}
+                  onClick={() => toggleMuscle(day, muscle)}
+                >
+                  {muscle}
+                  {selected && " ✓"}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              className={`weekly-split-option rest-option ${
+                (formData.weeklySplit?.[day] || []).includes("Rest Day")
+                  ? "selected"
+                  : ""
+              }`}
+              onClick={() => toggleMuscle(day, "Rest Day")}
+            >
+              Rest Day
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+
         {/* BOTTOM CONTROLS */}
         <div className="onboarding-controls">
 
@@ -403,7 +533,7 @@ function Onboarding({ onComplete, onBack }) {
             className="onboarding-next"
             onClick={nextStep}
           >
-            {step === 4
+            {step === 5
               ? "Build My Plan"
               : "Continue →"}
           </button>

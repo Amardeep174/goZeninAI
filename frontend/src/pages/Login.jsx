@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { GoogleLogin } from "@react-oauth/google";
 
-function Login({ onBack, onSignup, onLogin }) {
+
+function Login({ onBack, onSignup, onLogin, onContinue }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -15,7 +17,7 @@ function Login({ onBack, onSignup, onLogin }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch("http://127.0.0.1:8000/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,6 +48,46 @@ function Login({ onBack, onSignup, onLogin }) {
     }
   };
 
+  const handleGoogleSuccess = async (response) => {
+  setError("");
+  setLoading(true);
+
+  try {
+    const result = await fetch("http://127.0.0.1:8000/auth/google", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        credential: response.credential,
+        mode: "login",
+      }),
+    });
+
+    const data = await result.json();
+
+    if (!result.ok) {
+      throw new Error(data.detail || "Google login failed");
+    }
+
+    localStorage.setItem("token", data.token);
+
+if (data.is_new_user) {
+  onContinue({
+    name: data.user.name,
+    email: data.user.email,
+  });
+} else {
+  onLogin(data.user);
+}
+  } catch (error) {
+    console.error("Google login error:", error);
+    setError(error.message || "Unable to login with Google");
+  } finally {
+    setLoading(false);
+  }
+};
+
   return (
     <div className="auth-page">
 
@@ -75,10 +117,16 @@ function Login({ onBack, onSignup, onLogin }) {
         </div>
 
         {/* GOOGLE */}
-        <button className="google-btn">
-          <span className="google-icon">G</span>
-          Continue with Google
-        </button>
+        <div className="google-login-wrapper">
+  <GoogleLogin
+    onSuccess={handleGoogleSuccess}
+    onError={() => setError("Google login failed. Please try again.")}
+    theme="filled_black"
+    shape="rectangular"
+    text="continue_with"
+    width="100%"
+  />
+</div>
 
         {/* DIVIDER */}
         <div className="divider">

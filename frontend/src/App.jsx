@@ -1,35 +1,134 @@
+
 import { useState } from "react";
 import "./App.css";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Onboarding from "./pages/Onboarding";
 import Dashboard from "./pages/Dashboard";
+import Settings from "./pages/Settings";
+import Workouts from "./pages/Workouts";
+import AIChatPage from "./pages/AIChatPage";
+import WorkoutSession from "./pages/WorkoutSession";
+import Nutrition from "./pages/Nutrition";
+import Exercises from "./pages/Exercises";
 
 function App() {
   const [page, setPage] = useState("home");
+  console.log("Current page:", page);
   const [menuOpen, setMenuOpen] = useState(false);
   const [userData, setUserData] = useState({});
 
   if (page === "signup") {
   return (
     <Signup
-     onBack={() => setPage("home")}
-     onLogin={() => setPage("login")}
-     onContinue={(data) => {
+      onBack={() => setPage("home")}
+      onLogin={() => setPage("login")}
+      onContinue={(data) => {
         setUserData(data);
         setPage("onboarding");
       }}
+      onGoogleLogin={async (user) => {
+        try {
+          const token = localStorage.getItem("token");
+
+          const response = await fetch("http://127.0.0.1:8000/auth/me", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Unable to load your profile");
+          }
+
+          const profile = await response.json();
+
+          const updatedUser = {
+  ...user,
+  ...profile,
+};
+
+setUserData(updatedUser);
+
+const onboarding = updatedUser.onboarding || {};
+
+if (Object.keys(onboarding).length === 0) {
+  setPage("onboarding");
+} else {
+  setPage("dashboard");
+}
+        } catch (error) {
+          console.error("Google profile loading error:", error);
+          alert(error.message);
+        }
+      }}
     />
   );
+
 }
 if (page === "login") {
   return (
     <Login
       onBack={() => setPage("home")}
       onSignup={() => setPage("signup")}
-      onLogin={(user) => {
-        setUserData(user);
-        setPage("dashboard");
+      onContinue={(data) => {
+  setUserData(data);
+  setPage("onboarding");
+}}
+      onLogin={async (user) => {
+        try {
+          const token = localStorage.getItem("token");
+
+          const response = await fetch("http://127.0.0.1:8000/auth/me", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Unable to load your profile");
+          }
+
+          const profile = await response.json();
+
+          
+const updatedUser = {
+  ...user,
+  ...profile,
+};
+
+setUserData(updatedUser);
+
+const onboarding = updatedUser.onboarding || {};
+
+const requiredFields = [
+  "age",
+  "height",
+  "weight",
+  "goal",
+  "level",
+  "days",
+  "location",
+  "diet",
+];
+
+const isOnboardingComplete = requiredFields.every(
+  (field) =>
+    onboarding[field] !== undefined &&
+    onboarding[field] !== null &&
+    onboarding[field] !== ""
+);
+
+if (isOnboardingComplete) {
+  setPage("dashboard");
+} else {
+  setPage("onboarding");
+}
+
+        } catch (error) {
+          console.error("Profile loading error:", error);
+          alert(error.message);
+        }
       }}
     />
   );
@@ -42,16 +141,83 @@ if (page === "dashboard") {
     />
   );
 }
+
+if (page === "workout-session") {
+  return (
+    <WorkoutSession
+      userData={userData}
+      onBack={() => setPage("dashboard")}
+    />
+  );
+}
+
+if (page === "settings") {
+  return (
+    <Settings
+      onNavigate={(destination) => setPage(destination)}
+      onNameUpdated={(newName, newAge) => {
+  setUserData((previousData) => ({
+    ...previousData,
+    name: newName,
+    onboarding: {
+      ...previousData.onboarding,
+      age: newAge,
+    },
+  }));
+}}
+      onLogout={() => {
+        localStorage.removeItem("token");
+        setUserData({});
+        setPage("login");
+      }}
+    />
+  );
+}
+if (page === "workouts") {
+  return (
+    <Workouts
+      onNavigate={(destination) => setPage(destination)}
+    />
+  );
+}
+
+if (page === "nutrition") {
+  return (
+    <Nutrition
+      userData={userData}
+      onNavigate={(destination) => setPage(destination)}
+    />
+  );
+}
+
+if (page === "exercises") {
+  return (
+    <Exercises
+      onNavigate={(destination) => setPage(destination)}
+    />
+  );
+}
+
+if (page === "ai-coach") {
+  return (
+    <AIChatPage
+      userData={userData}
+      onNavigate={(destination) => setPage(destination)}
+    />
+  );
+}
+
 if (page === "onboarding") {
   return (
     <Onboarding
-      onBack={() => setPage("signup")}
+      initialData={userData.onboarding || userData}
+      onBack={() =>
+        setPage(userData.id ? "settings" : "signup")
+      }
       onComplete={(data) => {
-        console.log("User onboarding data:", data);
-
         setUserData((previousData) => ({
           ...previousData,
-          ...data,
+          onboarding: data,
         }));
 
         setPage("dashboard");
@@ -239,13 +405,14 @@ if (page === "onboarding") {
 
           </div>
 
-          <div className="ai-message">
-            <div className="ai-icon">✦</div>
-            <div>
-              <strong>AI Coach</strong>
-              <p>Great work! Keep pushing. 💪</p>
-            </div>
-          </div>
+          <button
+  className="ai-chat-toggle"
+  onClick={() =>
+    setPage(localStorage.getItem("token") ? "ai-coach" : "login")
+  }
+>
+  ✦ <span>AI Coach</span>
+</button>
 
         </div>
       </section>
@@ -264,7 +431,13 @@ if (page === "onboarding") {
 
         <div className="feature-grid">
 
-          <div className="feature-card large">
+          <div
+  className="feature-card large"
+  onClick={() =>
+    setPage(localStorage.getItem("token") ? "ai-coach" : "login")
+  }
+  style={{ cursor: "pointer" }}
+>
             <div className="feature-number">01</div>
             <div className="feature-icon">🤖</div>
             <h3>AI Personal Coach</h3>

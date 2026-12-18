@@ -23,6 +23,14 @@ db = client["forgeai"]
 # Users collection
 users_collection = db["users"]
 
+# Workouts collection
+workouts_collection = db["workouts"]
+
+# Nutrition collections
+nutrition_plans_collection = db["nutrition_plans"]
+food_logs_collection = db["food_logs"]
+nutrition_goals_collection = db["nutrition_goals"]
+
 
 def test_database_connection():
     try:
